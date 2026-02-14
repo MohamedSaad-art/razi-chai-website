@@ -1,0 +1,23 @@
+OPEN THIS WEBSITE ON YOUR MOBILE PHONE
+======================================
+
+1. Your PC and phone must be on the SAME Wi-Fi.
+
+2. On your PC, open terminal in this folder and run:
+   
+   npm run dev:mobile
+
+3. In the terminal you will see a line like:
+   "Network: http://192.168.1.5:3000"
+   (Your number will be different.)
+
+4. On your phone, open the browser (Chrome, Safari, etc.) and type that same address:
+   http://192.168.1.5:3000
+   (Use the number that appeared in your terminal.)
+
+5. If it does not open:
+   - Check that both devices are on the same Wi-Fi.
+   - If Windows asks to allow Node/port 3000 through the firewall, click Allow.
+   - Find your PC IP: open Command Prompt and type: ipconfig
+     Look for "IPv4 Address" under your Wi-Fi (e.g. 192.168.1.5).
+     Then on phone open: http://THAT_IP:3000

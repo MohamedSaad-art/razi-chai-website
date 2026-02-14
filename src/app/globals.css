@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --razi-burgundy: #722f37;
+  --razi-maroon: #5c2a2e;
+  --razi-gold: #c9a227;
+  --razi-cream: #f5f0e6;
+  --razi-warmwhite: #fdfbf7;
+}
+
+body {
+  @apply bg-razi-warmwhite text-razi-maroon antialiased;
+}
