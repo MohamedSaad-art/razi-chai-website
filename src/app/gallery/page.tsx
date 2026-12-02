@@ -7,10 +7,22 @@ export const metadata = {
 };
 
 const gallerySections = [
-  { title: "Tea preparation", images: ["https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600", "https://images.unsplash.com/photo-1556679343-c7306c6916f7?w=600"], caption: "Brewing the perfect cup" },
-  { title: "Packing process", images: ["https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"], caption: "Hygienically packed with care" },
-  { title: "Real product", images: ["https://images.unsplash.com/photo-1563822249369-2c5ca2462819?w=600"], caption: "Razi Chai Powder – premium quality" },
-  { title: "Customer usage", images: ["https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"], caption: "Enjoy at home or at work" },
+  {
+    title: "Official Product Packaging",
+    images: ["/products/100g.jpg", "/products/250g.jpg", "/products/500g.jpg"],
+    caption: "Razi Chai Powder – 100g, 250g, and 500g authentic packs with batch details",
+    contain: true,
+  },
+  {
+    title: "Traditional Chai Experience",
+    images: ["/images/traditional-chai-cups.jpg", "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600", "https://images.unsplash.com/photo-1556679343-c7306c6916f7?w=600"],
+    caption: "Authentic frothy brew served in traditional clay cups",
+  },
+  {
+    title: "Packing & Quality",
+    images: ["https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600", "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"],
+    caption: "Hygienically sealed for lasting freshness and rich aroma",
+  },
 ];
 
 export default function GalleryPage() {
@@ -20,16 +32,16 @@ export default function GalleryPage() {
       <div className="space-y-12">
         {gallerySections.map((section) => (
           <div key={section.title}>
-            <h2 className="text-xl font-semibold text-razi-maroon mb-4">{section.title}</h2>
+            <h2 className="text-xl font-semibold text-razi-maroon mb-2">{section.title}</h2>
             <p className="text-razi-brown/80 mb-4">{section.caption}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {section.images.map((url, i) => (
-                <div key={i} className="relative aspect-square rounded-xl overflow-hidden bg-razi-cream border border-razi-burgundy/10">
+                <div key={i} className="relative aspect-square rounded-xl overflow-hidden bg-razi-cream border border-razi-burgundy/10 shadow-sm">
                   <Image
                     src={url}
                     alt={`${section.title} ${i + 1}`}
                     fill
-                    className="object-cover"
+                    className={section.contain ? "object-contain p-2" : "object-cover"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
