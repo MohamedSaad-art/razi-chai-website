@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import Script from "next/script";
 import Link from "next/link";
-import { siteConfig, productPacks, whatsappOrderUrl, paymentMethods } from "@/lib/config";
+import { productPacks, whatsappOrderUrl, paymentMethods } from "@/lib/config";
 import ProductImage from "@/components/ProductImage";
 
 declare global {

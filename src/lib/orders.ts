@@ -115,9 +115,9 @@ function loadLocalOrders(): void {
       const raw = fs.readFileSync(ORDERS_FILE, "utf-8");
       if (raw.trim()) {
         const parsed: Record<string, OrderRecord> = JSON.parse(raw);
-        for (const [id, order] of Object.entries(parsed)) {
+        Object.entries(parsed).forEach(([id, order]) => {
           localOrderCache.set(id, order);
-        }
+        });
       }
     }
   } catch (err) {
@@ -129,9 +129,9 @@ function saveLocalOrders(): void {
   try {
     ensureLocalDataFile();
     const obj: Record<string, OrderRecord> = {};
-    for (const [id, order] of localOrderCache.entries()) {
+    localOrderCache.forEach((order, id) => {
       obj[id] = order;
-    }
+    });
     fs.writeFileSync(ORDERS_FILE, JSON.stringify(obj, null, 2), "utf-8");
   } catch (err) {
     console.error("Error saving local orders.json:", err);
