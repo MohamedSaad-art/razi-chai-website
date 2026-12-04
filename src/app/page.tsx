@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig, productPacks, deliveryConfig, whatsappOrderUrl } from "@/lib/config";
+import { siteConfig, productPacks } from "@/lib/config";
 import ProductImage from "@/components/ProductImage";
 
 export default function HomePage() {
@@ -60,95 +60,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="py-16 px-4 bg-razi-cream/30">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-center font-serif text-2xl md:text-3xl text-razi-burgundy mb-10">Why choose us</h2>
-          <div className="overflow-hidden rounded-xl border border-razi-burgundy/20 bg-white shadow">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-razi-burgundy/20 bg-razi-burgundy/10">
-                  <th className="p-4 font-semibold text-razi-maroon">Other tea</th>
-                  <th className="p-4 font-semibold text-razi-gold">Your tea (Razi Chai)</th>
-                </tr>
-              </thead>
-              <tbody className="text-razi-brown/90">
-                <tr className="border-b border-razi-burgundy/10">
-                  <td className="p-4">Weak taste</td>
-                  <td className="p-4 font-medium text-razi-maroon">Strong & rich</td>
-                </tr>
-                <tr className="border-b border-razi-burgundy/10">
-                  <td className="p-4">Old stock</td>
-                  <td className="p-4 font-medium text-razi-maroon">Freshly packed</td>
-                </tr>
-                <tr>
-                  <td className="p-4">Artificial mix</td>
-                  <td className="p-4 font-medium text-razi-maroon">Pure blend</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-8 px-4 bg-razi-burgundy/10">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-lg font-semibold text-razi-burgundy">{deliveryConfig.deliveryCoverage}</p>
-        </div>
-      </section>
-
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-center font-serif text-2xl text-razi-burgundy mb-10">Special offers & delivery</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="rounded-xl border border-razi-burgundy/20 bg-white p-6">
-              <h3 className="font-semibold text-razi-maroon mb-3">Bulk order benefits</h3>
-              <ul className="space-y-2 text-sm text-razi-brown/90">
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Free delivery on orders above ₹{deliveryConfig.bulkFreeDeliveryAbove.toLocaleString()}</li>
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Special discounted pricing for large quantities</li>
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Priority packing and fast dispatch</li>
-              </ul>
-              <p className="mt-3 text-xs text-razi-brown/80">Perfect for shops, resellers, offices, and events.</p>
-            </div>
-            <div className="rounded-xl border border-razi-burgundy/20 bg-white p-6">
-              <h3 className="font-semibold text-razi-maroon mb-3">Local delivery</h3>
-              <ul className="space-y-2 text-sm text-razi-brown/90">
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Free delivery within {deliveryConfig.localFreeDeliveryRadius}</li>
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Quick doorstep service</li>
-                <li className="flex items-center gap-2"><span className="text-razi-gold">✓</span> Freshly packed before dispatch</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 px-4 bg-razi-cream/50">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="font-serif text-2xl text-razi-burgundy mb-2">Easy payment</h2>
-          <p className="text-razi-brown/90 mb-2">UPI (GPay, PhonePe, Paytm) • Cash on delivery • Bank transfer • Pay on WhatsApp</p>
-        </div>
-      </section>
-
-      <section className="py-10 px-4 bg-razi-burgundy/10">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-razi-maroon font-medium mb-3">{deliveryConfig.subscriptionCta}</p>
-          <a href={whatsappOrderUrl("I'm interested in monthly subscription.")} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-razi-gold px-5 py-2 font-semibold text-razi-maroon hover:bg-razi-cream transition">Subscribe / Know more</a>
-        </div>
-      </section>
-
-      <section className="py-6 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-sm font-semibold text-razi-burgundy">{deliveryConfig.moneyBackLine}</p>
-        </div>
-      </section>
-
-      <section className="py-12 px-4 bg-razi-cream/30">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-serif text-xl text-razi-burgundy mb-2">Common questions</h2>
-          <p className="text-sm text-razi-brown/90 mb-4">Does it contain dust? Shelf life? Best for strong milk tea?</p>
-          <Link href="/faq" className="text-razi-burgundy font-semibold hover:underline">Read FAQ →</Link>
         </div>
       </section>
 
