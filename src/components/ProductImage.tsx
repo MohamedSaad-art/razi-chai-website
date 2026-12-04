@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 type ProductImageProps = {
   src: string;
@@ -10,10 +10,16 @@ type ProductImageProps = {
   fill?: boolean;
   className?: string;
   sizes?: string;
+  priority?: boolean;
 };
 
-export default function ProductImage({ src, fallback, alt, fill, className, sizes }: ProductImageProps) {
+export default function ProductImage({ src, fallback, alt, fill, className, sizes, priority }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   const effectiveSrc = failed && fallback ? fallback : src;
   const isRemote = effectiveSrc.startsWith("http");
 
@@ -25,6 +31,7 @@ export default function ProductImage({ src, fallback, alt, fill, className, size
         fill={fill}
         className={className}
         sizes={sizes}
+        priority={priority}
         unoptimized={false}
         onError={() => setFailed(true)}
       />
@@ -37,6 +44,7 @@ export default function ProductImage({ src, fallback, alt, fill, className, size
       fill={fill}
       className={className}
       sizes={sizes}
+      priority={priority}
       unoptimized
       onError={() => setFailed(true)}
     />

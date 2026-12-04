@@ -1,48 +1,64 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig, productPacks, deliveryConfig, whatsappOrderUrl } from "@/lib/config";
+import ProductImage from "@/components/ProductImage";
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative bg-gradient-to-br from-razi-maroon to-razi-burgundy text-razi-cream min-h-[70vh] flex items-center">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1200')] bg-cover bg-center opacity-20" />
-        <div className="relative max-w-6xl mx-auto px-4 py-16 text-center">
-          <p className="mb-4 inline-block rounded-full bg-razi-gold/20 px-4 py-1.5 text-sm font-semibold text-razi-gold">
-            Fresh batch packed this week
-          </p>
-          <h1 className="font-serif text-4xl md:text-6xl font-bold text-razi-gold mb-2">{siteConfig.brandName}</h1>
-          <p className="text-xl md:text-2xl text-razi-cream/95 mb-4">{siteConfig.tagline}</p>
-          <p className="max-w-xl mx-auto text-razi-cream/90 mb-4">
-            Premium quality tea powder. Strong tea taste, fresh aroma, hygienically packed. No added artificial colour.
-          </p>
-          <p className="max-w-xl mx-auto text-razi-gold font-semibold mb-8">
-            Colourless and coloured powder both available — specify when you order.
-          </p>
-          <Link
-            href="/order"
-            className="inline-block bg-razi-gold text-razi-maroon px-8 py-3 rounded-lg font-semibold hover:bg-razi-cream transition"
-          >
-            Order Now
-          </Link>
-        </div>
-      </section>
+      {/* Warm & Inviting Hero Section with Transparent Logo & Traditional Chai Visual */}
+      <section className="relative bg-gradient-to-br from-[#4a2125] via-razi-maroon to-razi-burgundy text-razi-cream min-h-[70vh] flex items-center overflow-hidden py-16 px-4">
+        <div className="relative max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
+          {/* Left Column: Brand Logo & Actions */}
+          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div className="relative h-28 w-72 sm:h-36 sm:w-88 md:h-44 md:w-96 mx-auto lg:mx-0 drop-shadow-2xl">
+              <Image
+                src="/images/razi-chai-logo.png"
+                alt="Razi Chai Powder"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
+              <Link
+                href="/order"
+                className="bg-razi-gold text-razi-maroon px-8 py-3.5 rounded-xl font-bold hover:bg-razi-cream transition shadow-xl text-base"
+              >
+                Order Fresh Chai Powder
+              </Link>
+              <Link
+                href="/products"
+                className="bg-white/10 border border-razi-gold/40 text-razi-cream px-6 py-3.5 rounded-xl font-semibold hover:bg-white/20 transition text-base"
+              >
+                View 100g, 250g & 500g Packs →
+              </Link>
+            </div>
+          </div>
 
-      <section className="py-12 px-4">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-center font-serif text-xl text-razi-burgundy mb-6">See the difference</h2>
-          <div className="overflow-hidden rounded-xl border border-razi-burgundy/20 bg-white shadow">
-            <video
-              src="/tea-hero.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full aspect-video object-cover"
-              poster="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800"
-            >
-              <source src="/tea-hero.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+          {/* Right Column: Supporting Traditional Chai Cups Visual */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-md bg-gradient-to-b from-white/10 to-black/30 backdrop-blur-sm p-3 sm:p-4 rounded-3xl border border-razi-gold/30 shadow-2xl group">
+              <div className="relative aspect-[3/2] w-full rounded-2xl overflow-hidden shadow-inner">
+                <Image
+                  src="/images/traditional-chai-cups.jpg"
+                  alt="Freshly brewed traditional chai in clay cups"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 500px"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 text-left">
+                  <span className="inline-block bg-razi-gold text-razi-maroon text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1 shadow">
+                    Traditional Kadak Chai
+                  </span>
+                  <p className="text-white text-xs sm:text-sm font-medium drop-shadow">
+                    Rich foam, aromatic strength, and smooth taste in every sip.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -138,17 +154,58 @@ export default function HomePage() {
 
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-center font-serif text-2xl md:text-3xl text-razi-burgundy mb-8">Pack sizes</h2>
-          <div className="flex flex-wrap justify-center gap-4">
+          <h2 className="text-center font-serif text-2xl md:text-3xl text-razi-burgundy mb-2">Our Pack Sizes</h2>
+          <p className="text-center text-razi-brown/80 mb-10 max-w-lg mx-auto">
+            Freshly packed in high-quality aroma-lock pouches to preserve rich taste and aroma.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {productPacks.map((pack) => (
-              <div key={pack.id} className="bg-white rounded-lg shadow border border-razi-burgundy/10 p-4 w-28 text-center">
-                <p className="font-semibold text-razi-maroon">{pack.weight}</p>
-                <p className="text-razi-gold font-semibold">₹{pack.price}</p>
-              </div>
+              <Link
+                key={pack.id}
+                href="/order"
+                className="group bg-white rounded-xl shadow-md hover:shadow-xl border border-razi-burgundy/15 overflow-hidden transition-all duration-300 flex flex-col"
+              >
+                <div className="relative aspect-[3/4] bg-razi-cream/60 overflow-hidden">
+                  <ProductImage
+                    src={pack.image}
+                    fallback={pack.imageFallback}
+                    alt={`Razi Chai Powder ${pack.weight}`}
+                    fill
+                    className="object-contain p-3 group-hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  />
+                  {pack.id === "100g" && (
+                    <span className="absolute top-2 right-2 bg-razi-maroon text-razi-gold text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                      Daily Pack
+                    </span>
+                  )}
+                  {pack.id === "250g" && (
+                    <span className="absolute top-2 right-2 bg-razi-burgundy text-razi-gold text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                      Popular
+                    </span>
+                  )}
+                  {pack.id === "500g" && (
+                    <span className="absolute top-2 right-2 bg-razi-gold text-razi-maroon text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                      Best Value
+                    </span>
+                  )}
+                </div>
+                <div className="p-4 text-center flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="font-semibold text-razi-maroon text-base">{pack.weight}</p>
+                    <p className="text-razi-gold font-bold text-lg mt-1">₹{pack.price}</p>
+                  </div>
+                  <span className="mt-3 text-xs font-semibold text-razi-burgundy group-hover:underline">
+                    Order this pack →
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
-          <div className="text-center mt-8">
-            <Link href="/products" className="text-razi-burgundy font-semibold hover:underline">View all products →</Link>
+          <div className="text-center mt-10">
+            <Link href="/products" className="inline-block bg-razi-burgundy text-razi-cream px-6 py-2.5 rounded-lg font-semibold hover:bg-razi-maroon transition shadow">
+              Explore All Products →
+            </Link>
           </div>
         </div>
       </section>

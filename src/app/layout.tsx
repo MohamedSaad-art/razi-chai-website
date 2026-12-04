@@ -9,6 +9,10 @@ import { siteConfig } from "@/lib/config";
 export const metadata: Metadata = {
   title: `${siteConfig.brandName} – ${siteConfig.tagline}`,
   description: "Premium chai powder. Strong taste, rich aroma. Freshly packed, quality blended tea. Order now.",
+  icons: {
+    icon: "/images/razi-chai-logo.jpg",
+    apple: "/images/razi-chai-logo.jpg",
+  },
 };
 
 export default function RootLayout({

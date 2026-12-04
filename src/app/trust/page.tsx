@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 
 export const metadata = {
@@ -8,7 +9,21 @@ export const metadata = {
 export default function TrustPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="font-serif text-3xl md:text-4xl text-razi-burgundy mb-10">Quality & Trust</h1>
+      <div className="flex items-center gap-4 mb-8">
+        <div className="relative h-14 w-32 sm:h-16 sm:w-40 flex-shrink-0 drop-shadow">
+          <Image
+            src="/images/razi-chai-logo.png"
+            alt="Razi Chai Powder Logo"
+            fill
+            className="object-contain"
+            priority
+          />
+        </div>
+        <div>
+          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl text-razi-burgundy">Quality & Trust</h1>
+          <p className="text-xs sm:text-sm text-razi-brown/80">{siteConfig.brandName} Standards</p>
+        </div>
+      </div>
       <div className="space-y-8 text-razi-brown/90">
         <section>
           <h2 className="text-xl font-semibold text-razi-maroon mb-2">FSSAI</h2>

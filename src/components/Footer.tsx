@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig, deliveryConfig } from "@/lib/config";
 
 export default function Footer() {
@@ -8,7 +9,15 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="font-serif text-razi-gold text-lg font-semibold mb-3">{siteConfig.brandName}</h3>
+            <div className="relative h-14 w-36 mb-4 drop-shadow">
+              <Image
+                src="/images/razi-chai-logo.png"
+                alt="Razi Chai Powder Logo"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <h3 className="font-serif text-razi-gold text-lg font-semibold mb-2">{siteConfig.brandName}</h3>
             <p className="text-sm opacity-90">{siteConfig.tagline}</p>
             <p className="text-sm mt-2 opacity-80">{siteConfig.address}</p>
           </div>
@@ -28,7 +37,6 @@ export default function Footer() {
             <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="block text-sm hover:text-razi-gold transition">{siteConfig.phone}</a>
             <a href={waUrl} target="_blank" rel="noopener noreferrer" className="block text-sm mt-1 hover:text-razi-gold transition">WhatsApp</a>
             <a href={`mailto:${siteConfig.email}`} className="block text-sm mt-1 hover:text-razi-gold transition">{siteConfig.email}</a>
-            <a href={`https://instagram.com/${siteConfig.instagram}`} target="_blank" rel="noopener noreferrer" className="block text-sm mt-1 hover:text-razi-gold transition" aria-label="Instagram">Instagram @{siteConfig.instagram}</a>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-razi-burgundy/50">

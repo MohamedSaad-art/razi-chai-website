@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 
 export const metadata = {
@@ -8,7 +9,24 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="font-serif text-3xl md:text-4xl text-razi-burgundy mb-8">About {siteConfig.brandName}</h1>
+      <div className="relative mb-6 h-20 w-56 sm:h-24 sm:w-64 drop-shadow-md">
+        <Image
+          src="/images/razi-chai-logo.png"
+          alt="Razi Chai Powder Logo"
+          fill
+          className="object-contain"
+          priority
+        />
+      </div>
+      <h1 className="font-serif text-3xl md:text-4xl text-razi-burgundy mb-6">About {siteConfig.brandName}</h1>
+      <div className="relative aspect-[3/2] w-full max-w-xl rounded-2xl overflow-hidden shadow-lg border border-razi-gold/30 mb-8">
+        <Image
+          src="/images/traditional-chai-cups.jpg"
+          alt="Traditional Chai Cups"
+          fill
+          className="object-cover"
+        />
+      </div>
       <div className="space-y-10 text-razi-brown/90">
         <section>
           <h2 className="text-xl font-semibold text-razi-maroon mb-2">Why we started</h2>

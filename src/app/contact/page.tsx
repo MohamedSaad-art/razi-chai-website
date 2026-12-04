@@ -8,7 +8,6 @@ export const metadata = {
 
 export default function ContactPage() {
   const waUrl = `https://wa.me/${siteConfig.whatsapp}`;
-  const igUrl = `https://instagram.com/${siteConfig.instagram}`;
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
       <h1 className="font-serif text-3xl md:text-4xl text-razi-burgundy mb-10">Contact us</h1>
@@ -31,12 +30,6 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold text-razi-gold uppercase tracking-wide mb-1">Email</h2>
             <a href={`mailto:${siteConfig.email}`} className="text-razi-burgundy font-medium hover:underline">
               {siteConfig.email}
-            </a>
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold text-razi-gold uppercase tracking-wide mb-1">Instagram</h2>
-            <a href={igUrl} target="_blank" rel="noopener noreferrer" className="text-razi-burgundy font-medium hover:underline">
-              @{siteConfig.instagram}
             </a>
           </div>
           <div>
