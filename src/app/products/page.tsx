@@ -1,18 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
-import { siteConfig } from "@/lib/config";
-import { productPacks, deliveryConfig } from "@/lib/config";
+import { siteConfig, productPacks } from "@/lib/config";
 import ProductImage from "@/components/ProductImage";
-
-const sellingPoints = [
-  "Strong tea taste",
-  "Fresh aroma",
-  "Quality blended tea",
-  "Hygienically packed",
-  "No added artificial colour",
-  { text: "Colourless tea option available", highlight: true },
-  { text: "Strong colour tea option available", highlight: true },
-];
 
 export const metadata = {
   title: `Products – ${siteConfig.brandName}`,
@@ -145,110 +133,6 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
-
-      {/* Detailed Specifications & Pack Sizes */}
-      <div className="grid md:grid-cols-2 gap-12 mb-16 items-start">
-        <div className="bg-white rounded-2xl border border-razi-burgundy/15 p-6 shadow-sm">
-          <h2 className="text-xl font-semibold text-razi-maroon mb-4">All Available Pack Sizes & Pricing</h2>
-          <ul className="space-y-2 mb-6">
-            {productPacks.map((pack) => (
-              <li key={pack.id} className="flex justify-between items-center py-2.5 border-b border-razi-burgundy/10 last:border-0">
-                <span className="font-medium text-razi-brown flex items-center gap-2">
-                  {pack.weight}
-                  {(pack.id === "100g" || pack.id === "250g" || pack.id === "500g") && (
-                    <span className="text-[11px] bg-razi-gold/20 text-razi-maroon px-2 py-0.5 rounded font-semibold">
-                      Featured
-                    </span>
-                  )}
-                </span>
-                <span className="text-razi-gold font-bold text-lg">₹{pack.price}</span>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/order"
-            className="block text-center bg-razi-gold text-razi-maroon font-semibold py-2.5 rounded-lg hover:bg-razi-cream transition"
-          >
-            Go to Order Page
-          </Link>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-razi-burgundy/15 p-6 shadow-sm">
-          <h2 className="text-xl font-semibold text-razi-maroon mb-3">Key Selling Points</h2>
-          <ul className="space-y-2 text-razi-brown/90 mb-6">
-            {sellingPoints.map((point, i) => {
-              const text = typeof point === "string" ? point : point.text;
-              const highlight = typeof point === "object" && point.highlight;
-              return (
-                <li key={i} className={`flex items-center gap-2 ${highlight ? "font-bold text-razi-burgundy" : ""}`}>
-                  <span className="text-razi-gold">✓</span> {text}
-                </li>
-              );
-            })}
-          </ul>
-          <div className="rounded-xl border border-razi-burgundy/10 bg-razi-cream/40 p-4">
-            <h3 className="font-semibold text-razi-maroon mb-1">Taste & Aroma Profile</h3>
-            <p className="text-sm text-razi-brown/90 italic">
-              Deep reddish-brown colour · Strong earthy aroma · Smooth invigorating finish
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <section className="mb-14">
-        <h2 className="text-2xl font-serif font-bold text-razi-maroon mb-2">The Traditional Chai Experience</h2>
-        <p className="text-sm text-razi-brown/80 mb-6">From raw blend to a rich, aromatic frothy cup served in traditional terracotta cups.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="relative aspect-[3/2] rounded-2xl overflow-hidden bg-razi-cream border border-razi-burgundy/15 shadow-md group">
-            <Image
-              src="/images/traditional-chai-cups.jpg"
-              alt="Freshly brewed traditional chai in terracotta clay cups"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(max-width: 640px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-4 right-4">
-              <span className="inline-block bg-razi-gold text-razi-maroon text-[11px] font-bold px-2 py-0.5 rounded shadow mb-1">Authentic Brew</span>
-              <p className="text-white text-xs sm:text-sm font-medium drop-shadow">Traditional frothy milk chai with strong aroma & earthy finish</p>
-            </div>
-          </div>
-          <div className="relative aspect-[3/2] rounded-2xl overflow-hidden bg-razi-cream border border-razi-burgundy/15 shadow-md group">
-            <Image
-              src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600"
-              alt="Brewed hot tea"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(max-width: 640px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-4 right-4">
-              <span className="inline-block bg-razi-burgundy text-razi-gold text-[11px] font-bold px-2 py-0.5 rounded shadow mb-1">Morning Ritual</span>
-              <p className="text-white text-xs sm:text-sm font-medium drop-shadow">Strong taste, rich colour, and instant invigoration</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-8 rounded-xl border border-razi-burgundy/20 bg-white p-3 text-center">
-        <p className="text-sm font-semibold text-razi-burgundy">{deliveryConfig.moneyBackLine}</p>
-      </section>
-
-      <section className="bg-razi-cream/50 rounded-xl p-6 md:p-8">
-        <h2 className="text-xl font-semibold text-razi-maroon mb-3">Brewing instructions</h2>
-        <ol className="list-decimal list-inside space-y-2 text-razi-brown/90">
-          <li>Boil water and add 1–2 teaspoons of Razi Chai Powder per cup.</li>
-          <li>Add milk and sugar to taste.</li>
-          <li>Let it simmer for 2–3 minutes on low heat.</li>
-          <li>Strain and serve hot for the best taste.</li>
-        </ol>
-      </section>
-
-      <div className="mt-10 text-center">
-        <Link href="/order" className="inline-block bg-razi-burgundy text-razi-cream px-6 py-3 rounded-lg font-semibold hover:bg-razi-maroon transition">
-          Order Now
-        </Link>
-      </div>
     </div>
   );
 }
