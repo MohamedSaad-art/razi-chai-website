@@ -7,7 +7,6 @@ import { siteConfig } from "@/lib/config";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
-  { href: "/order", label: "Order (Live)" },
 ];
 
 export default function Header() {
