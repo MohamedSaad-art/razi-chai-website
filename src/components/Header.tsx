@@ -6,15 +6,8 @@ import { siteConfig } from "@/lib/config";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/products", label: "Products" },
-  { href: "/order", label: "Order" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/reviews", label: "Reviews" },
-  { href: "/contact", label: "Contact" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/blog", label: "Tea Tips" },
-  { href: "/trust", label: "Trust" },
+  { href: "/order", label: "Order (Live)" },
 ];
 
 export default function Header() {
