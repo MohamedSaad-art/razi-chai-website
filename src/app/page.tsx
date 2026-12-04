@@ -63,26 +63,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-12 px-4">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-center font-serif text-xl text-razi-burgundy mb-6">See the difference</h2>
-          <div className="overflow-hidden rounded-xl border border-razi-burgundy/20 bg-white shadow">
-            <video
-              src="/tea-hero.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full aspect-video object-cover"
-              poster="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800"
-            >
-              <source src="/tea-hero.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
-
       <section className="py-16 px-4 bg-razi-cream/30">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-center font-serif text-2xl md:text-3xl text-razi-burgundy mb-10">Why choose us</h2>
