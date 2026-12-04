@@ -15,26 +15,17 @@ export default function ProductsPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-16">
       <div className="text-center max-w-2xl mx-auto mb-12">
+        <span className="inline-block bg-razi-gold/20 text-razi-burgundy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-razi-gold/40 mb-3">
+          Official Pack Packaging
+        </span>
         <h1 className="font-serif text-3xl md:text-5xl text-razi-burgundy mb-3">Our Products</h1>
         <p className="text-lg text-razi-brown/90">
-          Premium Chai Powder (Strong Milk Tea Blend) — freshly packed for the authentic taste and rich aroma.
+          Strong milk tea powder freshly packed for real taste and natural aroma.
         </p>
       </div>
 
       {/* Official Packaging Showcase: 100g, 250g & 500g */}
       <section className="mb-16">
-        <div className="text-center mb-8">
-          <span className="inline-block bg-razi-gold/20 text-razi-burgundy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-razi-gold/40">
-            Official Pack Packaging
-          </span>
-          <h2 className="font-serif text-2xl md:text-3xl text-razi-maroon mt-2">
-            Signature Packaging Range
-          </h2>
-          <p className="text-sm text-razi-brown/80 mt-1 max-w-lg mx-auto">
-            Available in authentic freshness-sealed pouches with batch and manufacturing details.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* 100g Product Card */}
           <div className="bg-white rounded-2xl shadow-lg border border-razi-burgundy/15 overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300">
@@ -132,6 +123,16 @@ export default function ProductsPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="bg-razi-cream/50 rounded-2xl p-6 md:p-8 border border-razi-burgundy/10">
+        <h2 className="font-serif text-2xl font-bold text-razi-maroon mb-4">How to Brew Razi Chai</h2>
+        <ol className="list-decimal list-inside space-y-2 text-razi-brown/90">
+          <li>Boil water and add 1–2 teaspoons of Razi Chai Powder per cup.</li>
+          <li>Add milk and sugar to taste.</li>
+          <li>Let it simmer for 2–3 minutes on low heat.</li>
+          <li>Strain and serve hot for the best taste.</li>
+        </ol>
       </section>
     </div>
   );
